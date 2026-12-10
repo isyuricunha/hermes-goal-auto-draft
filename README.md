@@ -12,7 +12,7 @@ No core patches, new model calls, or verdict overrides.
 ## Installation
 
 Requires Python 3.10+ and a Hermes release exposing the declared native hooks.
-Tested with Hermes Agent v0.23.5+259.gb4f5255. No additional Python dependencies.
+Tested with Hermes Agent 1.0.0. No additional Python dependencies.
 
 ```bash
 hermes plugins install isyuricunha/hermes-goal-auto-draft --enable
@@ -52,9 +52,9 @@ Hermes still creates the contract, executes the task and judges completion.
 
 | Input | Behavior |
 | --- | --- |
-| `/goal Remove an obsolete integration` | Draft a native contract with guidance |
+| `/goal draft Remove an obsolete integration` | Draft a native contract with guidance |
 | `/goal draft Replace a dependency` | Guide native drafting |
-| `/goal status`, `/goal resume`, `/goal gate list` | Unchanged |
+| `/goal status`, `/goal resume`, `/goal gate list`, `/goal add`, `/goal remove`, `/goal subgoals` | Unchanged |
 | Inline completion contract | Unchanged |
 | `/goal -- pause the cron` | Unchanged (verbatim escape) |
 | Long objective | Native drafting without appended guidance |
@@ -64,7 +64,7 @@ Hermes still creates the contract, executes the task and judges completion.
 Send the following in a supported messaging gateway:
 
 ```text
-/goal Remove active dependencies on an obsolete SDK while preserving existing functionality, regression tests and applied migrations.
+/goal draft Remove active dependencies on an obsolete SDK while preserving existing functionality, regression tests and applied migrations.
 ```
 
 Review the generated contract using `/goal show`. A useful verification
@@ -109,3 +109,5 @@ plugin manifest and project version kept in sync.
 ## Security and license
 
 See [SECURITY.md](SECURITY.md). Licensed under the [MIT License](LICENSE).
+
+Hermes 1.0 reserves `add`, `remove`, and `subgoals` as control verbs. Use `/goal draft <objective>` when an objective starts with one of these words, or `/goal -- <objective>` for a verbatim goal.

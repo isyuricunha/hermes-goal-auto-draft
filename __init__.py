@@ -36,7 +36,7 @@ def _is_control(args: str) -> bool:
         return norm in {"", "status", "show", "pause", "resume", "continue", "unpause",
                         "clear", "stop", "done", "unwait"} or first in {
                             "resume", "continue", "unpause", "pause", "status", "show",
-                            "unwait", "wait", "gate"}
+                            "unwait", "wait", "gate", "add", "remove", "subgoals"}
 
 
 def _has_inline_contract(args: str) -> bool:
