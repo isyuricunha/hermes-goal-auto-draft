@@ -12,7 +12,7 @@ def rewrite(text):
 
 class DraftTests(unittest.TestCase):
     def test_draft_includes_behavioral_verification_policy(self):
-        original = "Remove an obsolete integration and preserve compatibility"
+        original = "Replace an obsolete integration and preserve compatibility"
         r = rewrite("/goal " + original)
         self.assertTrue(r["text"].startswith("/goal draft " + original))
         self.assertIn("Drafting guidance", r["text"])
@@ -25,8 +25,14 @@ class DraftTests(unittest.TestCase):
         self.assertTrue(r["text"].startswith("/goal@bot draft Replace an integration"))
         self.assertIsNone(rewrite(r["text"]))
 
+    def test_explicit_draft_allows_reserved_objective_prefix(self):
+        r = rewrite("/goal draft Remove an obsolete integration")
+        self.assertIsNotNone(r)
+        self.assertTrue(r["text"].startswith("/goal draft Remove an obsolete integration"))
+        self.assertIn("Drafting guidance", r["text"])
+
     def test_controls_and_verbatim_escape_unchanged(self):
-        for value in ("", "status", "show", "pause", "resume", "resume current goal", "continue", "unpause", "clear", "stop", "done", "unwait", "wait 1", "gate list", "-- pause the cron", "--\npause the cron", "draft"):
+        for value in ("", "status", "show", "pause", "resume", "resume current goal", "continue", "unpause", "clear", "stop", "done", "unwait", "wait 1", "gate list", "add criterion", "remove 1", "remove all", "subgoals", "Remove an obsolete integration", "-- pause the cron", "--\npause the cron", "draft"):
             with self.subTest(value=value):
                 self.assertIsNone(rewrite("/goal " + value))
 
