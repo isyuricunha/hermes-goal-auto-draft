@@ -9,6 +9,16 @@ Native Hermes goal drafting with scoped, outcome-oriented verification.
 A standalone extension for [Hermes Agent](https://hermes-agent.nousresearch.com/).
 No core patches, new model calls, or verdict overrides.
 
+## Purpose and use cases
+
+Turn a plain-language objective into a clearer native goal-drafting request, preserving explicit contracts and control commands. Encourage observable outcomes rather than completion claims, without adding model calls beyond native drafting.
+
+Typical use cases:
+
+- Draft a goal for a bug fix with meaningful verification criteria.
+- Define a migration outcome with scope, constraints and rollback expectations.
+- Clarify deliverables before a multi-turn autonomous engineering task begins.
+
 ## Installation
 
 Requires Python 3.10+ and a Hermes release exposing the declared native hooks.
