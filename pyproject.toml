@@ -1,6 +1,6 @@
 [project]
 name = "hermes-goal-auto-draft"
-version = "1.1.0"
+version = "1.1.1"
 description = "Native Hermes goal drafting with scoped, outcome-oriented verification."
 readme = "README.md"
 requires-python = ">=3.10"

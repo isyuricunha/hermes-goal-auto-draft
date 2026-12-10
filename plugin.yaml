@@ -1,5 +1,5 @@
 name: goal-auto-draft
-version: 1.1.0
+version: 1.1.1
 description: Guides native gateway goal drafting with scoped behavioral verification while preserving explicit contracts and control commands.
 provides_hooks:
   - pre_gateway_dispatch
