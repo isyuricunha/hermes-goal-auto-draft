@@ -47,16 +47,32 @@ class DraftTests(unittest.TestCase):
         objective = "Testar todas as resoluções, animações e scrolls do site. Carregar skills relevantes."
         r = rewrite("/goal " + objective)
         self.assertTrue(r["text"].startswith("/goal draft " + objective))
-        for phrase in ("Do not invent", "frameworks", "leave unknown fields empty",
-                       "native, manual or programmatic verification", "QA-only goal",
-                       "genuine unresolved blockers"):
+        for phrase in ("Do not invent mandatory methods", "frameworks", "method-neutral",
+                       "native, manual or programmatic verification", "coverage and findings",
+                       "genuine blocker"):
             self.assertIn(phrase, r["text"])
         self.assertNotIn("npm test", r["text"])
 
     def test_guidance_does_not_expand_authority_or_mandate_methods(self):
         r = rewrite("/goal Audit service behavior without changing production")
-        for phrase in ("explicit constraints", "authorized equivalent", "implementation choices flexible",
-                       "required human authorization"):
+        for phrase in ("only user-stated limits", "leave unspecified fields empty",
+                       "authorized", "Preserve existing authorization and safety rules",
+                       "required authorization"):
+            self.assertIn(phrase, r["text"])
+
+    def test_every_explicit_requirement_including_prerequisites_is_retained(self):
+        objective = "Test every screen; load relevant skills; report keyboard and scroll findings."
+        r = rewrite("/goal " + objective)
+        self.assertTrue(r["text"].startswith("/goal draft " + objective))
+        for phrase in ("EVERY explicit", "prerequisite (including skill loading)",
+                       "verify each with appropriate evidence", "Copy explicit commands faithfully"):
+            self.assertIn(phrase, r["text"])
+
+    def test_discovery_and_alternatives_precede_clarification(self):
+        r = rewrite("/goal Investigate the failure")
+        for phrase in ("Discover actual project checks, targets and tools",
+                       "inspection, discovery and reasonable alternatives first",
+                       "unresolved decision"):
             self.assertIn(phrase, r["text"])
 
     def test_non_goal_unchanged(self):

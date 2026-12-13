@@ -13,19 +13,20 @@ import re
 logger = logging.getLogger(__name__)
 _GOAL = re.compile(r"^/goal(?P<bot>@\w+)?(?:\s+(?P<args>.*))?$", re.S | re.I)
 _GUIDANCE = (
-    "\n\n[Drafting guidance, not an additional goal: Preserve the user's outcome, scope "
-    "and explicit constraints. Require concrete, outcome-based evidence using checks "
-    "derived from the actual project and available tools during execution. Do not invent "
-    "commands, filenames, frameworks, dependencies, deadlines or acceptance criteria; "
-    "leave unknown fields empty. If no existing test suite fits, permit proportionate "
-    "native, manual or programmatic verification. Missing a preferred tool is not a "
-    "blocker when an authorized equivalent exists. Keep implementation choices flexible; "
-    "do not turn suggested methods into mandatory requirements or add restrictions the "
-    "user did not request. Report defects without treating their discovery as failure "
-    "of an investigation or QA-only goal. Distinguish active behavior and dependencies "
-    "from history, documentation and negative regression tests. Require literal absence "
-    "only when explicitly requested. Stop only for genuine unresolved blockers, "
-    "conflicts or required human authorization.]"
+    "\n\n[Drafting guidance, not an additional goal: Treat every clause of the original "
+    "request as authoritative. In outcome and verification, account for EVERY explicit "
+    "deliverable, prerequisite (including skill loading), action and requested check; "
+    "verify each with appropriate evidence. Copy explicit commands faithfully. "
+    "Discover actual project checks, targets and tools during execution; keep verification "
+    "concrete but method-neutral when details are unknown. Use equivalent authorized "
+    "native, manual or programmatic verification. Do not invent mandatory methods, "
+    "commands, paths, counts, frameworks or artifacts. In constraints and boundaries, "
+    "record only user-stated limits; leave unspecified fields empty. Preserve existing "
+    "authorization and safety rules, without adding restrictions. In stop_when, require "
+    "inspection, discovery and reasonable alternatives first; ask only for an unresolved "
+    "decision, genuine blocker or required authorization. QA/audits succeed by reporting "
+    "coverage and findings, not by fixing defects. Distinguish active dependencies from "
+    "history and negative regression tests; require literal absence only if requested.]"
 )
 # Native judge renders at most 2,000 characters of the goal headline.
 _MAX_GUIDED_GOAL_CHARS = 2000

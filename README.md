@@ -61,6 +61,13 @@ frameworks, artifacts or restrictions, and reserves stops for genuine blockers
 or required authorization. The native judge still evaluates the contract; inspect
 and correct an unsuitable draft through the documented goal commands.
 
+Drafts should account for every explicit deliverable and prerequisite, including
+skill loading, and preserve user-specified checks. Unspecified constraints and
+boundaries should remain empty rather than becoming new restrictions. The agent
+should discover project details and try authorized alternatives before asking
+for clarification. This is drafting guidance, not deterministic validation of
+model output; review the generated contract when precision matters.
+
 ## How it works
 
 The native gateway `pre_gateway_dispatch` hook turns a plain objective into
