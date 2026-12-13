@@ -53,6 +53,14 @@ not necessarily require deleting its name from a historical migration or a
 negative regression test. Conversely, an explicit requirement for literal
 absence must remain authoritative.
 
+For QA, audits and investigations, verification should demonstrate coverage and
+findings using the actual project and tools. A missing named test framework is
+not itself a blocker: use an authorized equivalent, including native browser
+checks or focused scripts. The drafting policy avoids inventing commands,
+frameworks, artifacts or restrictions, and reserves stops for genuine blockers
+or required authorization. The native judge still evaluates the contract; inspect
+and correct an unsuitable draft through the documented goal commands.
+
 ## How it works
 
 The native gateway `pre_gateway_dispatch` hook turns a plain objective into

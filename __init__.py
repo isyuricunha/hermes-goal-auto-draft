@@ -13,11 +13,19 @@ import re
 logger = logging.getLogger(__name__)
 _GOAL = re.compile(r"^/goal(?P<bot>@\w+)?(?:\s+(?P<args>.*))?$", re.S | re.I)
 _GUIDANCE = (
-    "\n\n[Drafting guidance, not an additional goal: Verify the actual requested outcome using "
-    "scoped, project-appropriate checks and concrete evidence. Distinguish active behavior "
-    "and dependencies from history, documentation and negative regression tests. Require "
-    "literal absence only when explicitly requested; preserve user constraints, avoid "
-    "invented commands or requirements, and surface conflicts for human clarification.]"
+    "\n\n[Drafting guidance, not an additional goal: Preserve the user's outcome, scope "
+    "and explicit constraints. Require concrete, outcome-based evidence using checks "
+    "derived from the actual project and available tools during execution. Do not invent "
+    "commands, filenames, frameworks, dependencies, deadlines or acceptance criteria; "
+    "leave unknown fields empty. If no existing test suite fits, permit proportionate "
+    "native, manual or programmatic verification. Missing a preferred tool is not a "
+    "blocker when an authorized equivalent exists. Keep implementation choices flexible; "
+    "do not turn suggested methods into mandatory requirements or add restrictions the "
+    "user did not request. Report defects without treating their discovery as failure "
+    "of an investigation or QA-only goal. Distinguish active behavior and dependencies "
+    "from history, documentation and negative regression tests. Require literal absence "
+    "only when explicitly requested. Stop only for genuine unresolved blockers, "
+    "conflicts or required human authorization.]"
 )
 # Native judge renders at most 2,000 characters of the goal headline.
 _MAX_GUIDED_GOAL_CHARS = 2000

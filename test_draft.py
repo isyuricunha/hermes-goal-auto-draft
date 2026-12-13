@@ -43,6 +43,22 @@ class DraftTests(unittest.TestCase):
         original = "a" * 1900
         self.assertEqual(rewrite("/goal " + original), {"action": "rewrite", "text": "/goal draft " + original})
 
+    def test_qa_goal_does_not_require_invented_test_framework(self):
+        objective = "Testar todas as resoluções, animações e scrolls do site. Carregar skills relevantes."
+        r = rewrite("/goal " + objective)
+        self.assertTrue(r["text"].startswith("/goal draft " + objective))
+        for phrase in ("Do not invent", "frameworks", "leave unknown fields empty",
+                       "native, manual or programmatic verification", "QA-only goal",
+                       "genuine unresolved blockers"):
+            self.assertIn(phrase, r["text"])
+        self.assertNotIn("npm test", r["text"])
+
+    def test_guidance_does_not_expand_authority_or_mandate_methods(self):
+        r = rewrite("/goal Audit service behavior without changing production")
+        for phrase in ("explicit constraints", "authorized equivalent", "implementation choices flexible",
+                       "required human authorization"):
+            self.assertIn(phrase, r["text"])
+
     def test_non_goal_unchanged(self):
         self.assertIsNone(rewrite("/new"))
         self.assertIsNone(rewrite("explain /goal"))
