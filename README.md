@@ -128,7 +128,7 @@ hermes plugins doctor --ci .
 
 The automated tests use temporary fixtures and do not require a model API
 key or an active gateway. GitHub Actions tests Python 3.10 through 3.14.
-Releases use Conventional Commits and Python Semantic Release, with the
+Releases use Conventional Commits and Semantic Release (`@semantic-release/core`), with the
 plugin manifest and project version kept in sync.
 
 ## Security and license
@@ -136,3 +136,11 @@ plugin manifest and project version kept in sync.
 See [SECURITY.md](SECURITY.md). Licensed under the [MIT License](LICENSE).
 
 Hermes 1.0 reserves `add`, `remove`, and `subgoals` as control verbs. Use `/goal draft <objective>` when an objective starts with one of these words, or `/goal -- <objective>` for a verbatim goal.
+
+## Release automation
+
+After the test jobs pass on `main`, the workflow runs `@semantic-release/core` with locked dependencies under `release/`. Conventional Commits determine the next stable version. A release updates the version stamps and changelog, then verifies the Git tag and GitHub release. CI and documentation changes alone do not require a version bump.
+
+Run `node --test release/manifest.test.mjs` from the checkout root with Node.js 26 to check version handling without publishing. After a release, fast-forward a clean development checkout with `git pull --ff-only`. Update the installed plugin separately with `hermes plugins update goal-auto-draft`.
+
+If publication stops after a version commit, compare the tested commit, changelog, tag, Git notes and GitHub release before retrying. Restore only missing artifacts from the verified release commit. Never move a published tag.
