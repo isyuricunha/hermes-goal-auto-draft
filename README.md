@@ -21,15 +21,14 @@ Typical use cases:
 
 ## Installation
 
-Requires Python 3.10+ and a Hermes release exposing the declared native hooks.
-Tested with Hermes Agent 1.0.0. No additional Python dependencies.
+Requires Hermes Agent 1.0.0 or a compatible later 1.x release exposing the declared native hooks. No additional Python dependencies. The offline drafting suite has passed on Hermes 1.0.3.
 
 ```bash
 hermes plugins install isyuricunha/hermes-goal-auto-draft --enable
 hermes plugins doctor --ci goal-auto-draft
 ```
 
-Restart the gateway when idle to load the plugin in an existing process.
+Follow the native activation report. Start a new session if Hermes reports deferred activation; restart an existing gateway only when idle if required.
 For existing manually installed plugins, back up the directory and follow the
 native installation workflow; do not force-replace an unrelated installation.
 
@@ -40,7 +39,7 @@ hermes plugins update goal-auto-draft
 hermes plugins disable goal-auto-draft
 ```
 
-Restart an existing gateway when idle after updating or disabling. Disabling
+Follow the native activation report after updating or disabling. Restart an existing gateway only when idle if required. Disabling
 does not change active goal contracts. See the
 [official plugin documentation](https://hermes-agent.nousresearch.com/docs/user-guide/features/plugins)
 for install, update, and removal controls.
